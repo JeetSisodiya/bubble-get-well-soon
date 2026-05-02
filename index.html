@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Bubblepuff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-color: #634b46;
+            --accent-color: #e57f84;
+            --chill-accent: #7a8cbf;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-color);
+            background-color: #fff9f5;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. Premium Blurred Orbs (Lighting) */
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.7;
+            animation: drift 25s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 55vw; height: 55vw; background: #ffd1cc; top: -10%; left: -10%; }
+        .orb-2 { width: 65vw; height: 65vw; background: #ffe4cc; bottom: -20%; right: -10%; animation-delay: -7s; }
+        .orb-3 { width: 45vw; height: 45vw; background: #e3f2fd; top: 40%; left: 30%; animation-delay: -14s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(6%, 12%) scale(1.15); }
+            100% { transform: translate(-6%, 6%) scale(0.9); }
+        }
+
+        /* 2. Magical Floating Emojis */
+        #emoji-container {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            opacity: 0;
+            will-change: transform, opacity;
+            animation: floatEmoji linear infinite;
+            filter: drop-shadow(0 4px 12px rgba(229, 127, 132, 0.2));
+        }
+
+        /* Two different sway animations for variety */
+        @keyframes floatEmoji {
+            0% { transform: translateY(110vh) translateX(0px) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(40px) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+        
+        .floating-emoji.sway-reverse {
+            animation-name: floatEmojiRev;
+        }
+
+        @keyframes floatEmojiRev {
+            0% { transform: translateY(110vh) translateX(0px) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(-40px) rotate(-360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* 3. Main Container & Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            /* Soft noise texture overlay for extreme premium feel */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: clamp(2.5rem, 6vw, 4rem);
+            width: 100%;
+            max-width: 580px;
+            box-shadow: 
+                0 40px 80px rgba(0,0,0,0.06), 
+                inset 0 2px 10px rgba(255,255,255,0.9),
+                inset 0 -2px 10px rgba(255,255,255,0.2);
+            transition: all 0.7s cubic-bezier(0.25, 1, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Gradient Glowing Top Border */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 8px;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+            background-size: 200% 100%;
+            animation: shimmerBar 5s linear infinite;
+            transition: background 0.6s ease;
+        }
+
+        .card.chill-mode::before {
+            background: linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 50%, #84fab0 100%);
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmerBar {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        /* Intro Section */
+        .intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            text-align: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .intro-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: bounceSoft 3s infinite ease-in-out;
+            filter: drop-shadow(0 15px 25px rgba(229, 127, 132, 0.3));
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .intro-title {
+            font-size: clamp(2rem, 6vw, 2.6rem);
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 0 0 2rem 0;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(229, 127, 132, 0.2);
+        }
+
+        /* Magical Button */
+        .btn {
+            position: relative;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid rgba(255,255,255,1);
+            color: var(--accent-color);
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(229, 127, 132, 0.25);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+            transform: skewX(-20deg);
+            animation: buttonShine 4s infinite;
+        }
+
+        @keyframes buttonShine {
+            0%, 60% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .btn:hover, .btn:active {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(229, 127, 132, 0.35);
+            background: #fff;
+        }
+
+        /* Message Content */
+        #message-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.5rem;
+        }
+
+        .toggle-btn {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .message-title {
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 0 0 2rem 0;
+            line-height: 1.3;
+            transition: color 0.5s ease;
+            letter-spacing: -0.5px;
+        }
+
+        .chill-mode .message-title, .chill-mode .intro-title, .chill-mode .btn {
+            color: var(--chill-accent);
+        }
+
+        .message-body p {
+            font-size: clamp(1.1rem, 4vw, 1.25rem);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: rgba(99, 75, 70, 0.95);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .message-body p.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .signature-box {
+            text-align: right;
+            margin-top: 3rem;
+            opacity: 0;
+            transform: scale(0.8) rotate(-8deg);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .signature-box.visible {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+
+        .signature-emoji {
+            font-size: 3rem;
+            display: inline-block;
+            animation: pulseSoft 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        .footer {
+            margin-top: 3rem;
+            font-size: 1rem;
+            color: rgba(99, 75, 70, 0.6);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(229, 127, 132, 0.4); border-radius: 10px; }
+        .chill-mode ::-webkit-scrollbar-thumb { background: rgba(122, 140, 191, 0.4); }
+
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 32px;
+                padding: 2.5rem 1.5rem;
+            }
+            .btn { width: 100%; justify-content: center; }
+            .toggle-btn { width: 100%; justify-content: center; margin-bottom: 2rem; }
+            .header-top { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Premium Blurred Orbs (Atmosphere) -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 2. Magical Floating Emojis -->
+    <div id="emoji-container"></div>
+
+    <!-- 3. Main Content -->
+    <div class="container">
+        <div class="card" id="card-element">
+            
+            <!-- Intro State -->
+            <div class="intro" id="intro-screen">
+                <div class="intro-icon">💌</div>
+                <h1 class="intro-title">For Bubblepuff</h1>
+                <button class="btn" onclick="openCard()">
+                    <span>Tap to Open</span>
+                    <span style="font-size: 1.3rem;">✨</span>
+                </button>
+            </div>
+
+            <!-- Message State -->
+            <div id="message-content">
+                <div class="header-top">
+                    <button class="toggle-btn" onclick="toggleTone()">
+                        <span id="tone-icon">🌸</span>
+                        <span id="tone-text">Sweet Tone</span>
+                    </button>
+                </div>
+                
+                <h2 class="message-title" id="greeting-title">Hi sweet Bubblepuff 💛</h2>
+                
+                <div class="message-body" id="msg-body">
+                    <!-- Lines injected here -->
+                </div>
+
+                <div class="signature-box" id="msg-signature-box">
+                    <span class="signature-emoji" id="msg-signature">💛</span>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="footer">
+            Made with care 💛<br>
+            <span style="font-size: 0.85em; opacity: 0.8;">Made by Jerry</span>
+        </div>
+    </div>
+
+    <script>
+        // --- Floating Emojis Logic ---
+        function generateEmojis() {
+            const container = document.getElementById('emoji-container');
+            // A beautiful mix of sparkles, flowers, bubbles, and hearts
+            const emojis = ['✨', '🌸', '🤍', '🫧', '🦋', '🌷', '💛', '🎀'];
+            const numEmojis = window.innerWidth > 600 ? 30 : 15; // responsive amount
+            
+            for (let i = 0; i < numEmojis; i++) {
+                let el = document.createElement('div');
+                el.className = 'floating-emoji';
+                // 50% chance to sway opposite direction
+                if (Math.random() > 0.5) el.classList.add('sway-reverse');
+                
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Randomize position, size, speed, and depth (blur)
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                // Randomly blur some emojis for depth of field effect
+                if (Math.random() > 0.7) {
+                    el.style.filter = 'blur(3px) drop-shadow(0 4px 12px rgba(229,127,132,0.1))';
+                    el.style.zIndex = '-1';
+                }
+
+                el.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 15) + 's';
+                
+                container.appendChild(el);
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', generateEmojis);
+
+        // --- Card Logic ---
+        const sweetTone = {
+            title: "Hi sweet Bubblepuff 💛",
+            lines: [
+                "Just wanted to drop by and see how my favorite person is doing. I hope your recovery from the surgery is going gently, and you're feeling a little stronger each day.",
+                "Please keep taking it super easy and resting up, yaa?",
+                "With the holidays wrapping up, my days are about to get really busy again, and I might not be as free to chat all the time.",
+                "But I didn't want to step back into the chaos without making sure you know how much you matter to me.",
+                "Even when things get hectic on my end, I’m always keeping you in my thoughts. Take all the time you need to heal, I’ll be right here cheering for you.",
+                "Sending you a warm, cozy hug to help you get well soon!"
+            ],
+            signature: "💛",
+            icon: "🌸",
+            label: "Sweet Tone",
+            isChill: false
+        };
+
+        const chillTone = {
+            title: "Hey Bubblepuff,",
+            lines: [
+                "Just wanted to check in and see how you're holding up after the surgery.",
+                "Hope the healing process is going smooth and you're getting all the rest you need right now. Get well soon, yeah?",
+                "The holidays are officially ending, so my schedule is about to get pretty packed again and I'll be a bit tied up with work.",
+                "But I'm still keeping an eye out for you, so don't think I've forgotten about you.",
+                "Don't rush anything, just focus on taking care of yourself at your own quiet pace.",
+                "Take it easy, and I'll catch up with you when things settle down."
+            ],
+            signature: "🙂",
+            icon: "🌊",
+            label: "Chill Tone",
+            isChill: true
+        };
+
+        let currentTone = sweetTone;
+
+        function openCard() {
+            const intro = document.getElementById('intro-screen');
+            const msgContent = document.getElementById('message-content');
+            
+            // Exquisite fade out
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.92) translateY(-10px)';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                msgContent.style.display = 'block';
+                
+                void msgContent.offsetWidth; // Trigger reflow
+                
+                msgContent.style.opacity = '1';
+                msgContent.style.transform = 'translateY(0)';
+                
+                renderMessage(true);
+            }, 500);
+        }
+
+        function toggleTone() {
+            currentTone = currentTone.isChill ? sweetTone : chillTone;
+            const card = document.getElementById('card-element');
+            
+            if (currentTone.isChill) {
+                card.classList.add('chill-mode');
+            } else {
+                card.classList.remove('chill-mode');
+            }
+            
+            document.getElementById('tone-icon').innerText = currentTone.icon;
+            document.getElementById('tone-text').innerText = currentTone.label;
+            
+            renderMessage(false);
+        }
+
+        function renderMessage(isFirstOpen) {
+            const titleEl = document.getElementById('greeting-title');
+            const sigEl = document.getElementById('msg-signature');
+            const body = document.getElementById('msg-body');
+            
+            // Soft fade out for old text when toggling
+            if (!isFirstOpen) {
+                titleEl.style.opacity = '0';
+                body.style.opacity = '0';
+                setTimeout(() => updateContent(), 300);
+            } else {
+                updateContent();
+            }
+
+            function updateContent() {
+                titleEl.innerText = currentTone.title;
+                sigEl.innerText = currentTone.signature;
+                body.innerHTML = ''; 
+                
+                titleEl.style.opacity = '1';
+                body.style.opacity = '1';
+
+                let delayBase = isFirstOpen ? 400 : 100;
+
+                currentTone.lines.forEach((text, index) => {
+                    const p = document.createElement('p');
+                    p.innerText = text;
+                    body.appendChild(p);
+                    
+                    setTimeout(() => {
+                        p.classList.add('visible');
+                    }, delayBase + (index * 250));
+                });
+
+                const sigBox = document.getElementById('msg-signature-box');
+                sigBox.classList.remove('visible');
+                setTimeout(() => {
+                    sigBox.classList.add('visible');
+                }, delayBase + (currentTone.lines.length * 250) + 200);
+            }
+        }
+    </script>
+</body>
+</html>
